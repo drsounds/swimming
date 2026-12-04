@@ -3,3 +3,4 @@ vcpkg_installed/
 node_modules/
 dist/
 *.png
+packages/swimming-deno/native/

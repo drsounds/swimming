@@ -25,6 +25,8 @@ Each module is a git submodule with its own vcpkg port in `ports/`.
 | `swimming-platform-shore` | Platform on the [Shore](https://github.com/drsounds/shore) framework, OS independent | egui / fastframe |
 | `swimming-platform-win32` | Windows: Shore's WTL backend, Win32 timer, GDI text | |
 
+Deno support lives in this repository: `apps/swimming-native` and `packages/swimming-deno` (see [Deno](#deno)).
+
 This repository adds the `swimming` command line runtime (`apps/swimming`, vcpkg port `ports/swimming`) and the
 TypeScript frontend (`packages/`, `examples/`).
 
@@ -59,6 +61,49 @@ swimming <bundle.js|index.html|URL> [--out frame.png] [--width N] [--height N]
 
 `--out` renders one frame headlessly. The Vite dev server works too:
 `npm run dev -w hello-swimming -- --host 127.0.0.1`, then `swimming "http://127.0.0.1:5173/?swimming-native"`.
+
+## Deno
+
+Deno can run Swimming apps in place of the embedded QuickJS. `packages/swimming-deno` loads the `swimming_native`
+shared library (`apps/swimming-native`: tree, layout, painter and platform, no JavaScript engine) through FFI, so
+apps get V8 and the Deno APIs. The window runs on its own thread, so timers, promises and `fetch` keep working.
+Requires Deno 2.9 (tested with 2.9.6); `cmake --build` and `npm install` as above.
+
+```tsx
+import { createRoot } from "swimming-react";
+import { Window } from "swimming-deno";
+
+const window = new Window({ title: "Hello", width: 800, height: 600 });
+createRoot(window.native).render(<App />);
+await window.closed;
+Deno.exit(0);
+```
+
+```sh
+deno task example                      # run examples/hello-swimming directly from TSX, no Vite
+deno task example:desktop              # compile it to build/hello-swimming(.exe)
+deno task swimming bundle.js --out frame.png   # a Vite bundle on Deno instead of QuickJS
+deno task test:deno
+```
+
+`SWIMMING_OUT=frame.png` renders one frame headlessly (needs `--allow-env --allow-write`).
+
+### Like `deno desktop`
+
+`deno run -A packages/swimming-deno/cli.ts desktop [--output=path] [--icon=app.ico] [deno compile flags] main.tsx`
+wraps `deno compile` into a standalone executable with the native library embedded. It reads `desktop.app.name`,
+`desktop.app.icons` and `desktop.output` from `deno.json`. It is not a backend of Deno's own `deno desktop`, and
+`Window` is not `Deno.BrowserWindow`: there is no HTML engine, HMR, installer formats or auto-update.
+
+Limitations:
+
+- Windows only for windows, like the C++ runtime. Elsewhere only headless rendering is possible, and the library
+  build is untested there.
+- A process can open one native window in its life: `shore-backend-wtl` cannot restart its message loop.
+- No cross-compiling: the embedded library is the one built for this system.
+- The `swimming-web-compat` polyfills are meant for QuickJS. Apps run directly by Deno do not load them, so use
+  `MemoryRouter` rather than `BrowserRouter`.
+- `deno compile` embeds the whole `node_modules` directory; the example executable is about 160 MB.
 
 ## Using the packages
 

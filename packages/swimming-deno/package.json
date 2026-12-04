@@ -1,0 +1,12 @@
+{
+  "name": "swimming-deno",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./mod.ts",
+    "./cli": "./cli.ts"
+  },
+  "dependencies": {
+    "swimming-react": "*"
+  }
+}

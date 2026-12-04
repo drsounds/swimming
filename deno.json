@@ -1,0 +1,11 @@
+{
+  "compilerOptions": { "jsx": "react-jsx", "jsxImportSource": "react", "lib": ["deno.window"] },
+  "unstable": ["sloppy-imports"],
+  "nodeModulesDir": "manual",
+  "tasks": {
+    "swimming": "deno run -A packages/swimming-deno/cli.ts",
+    "example": "deno run --allow-ffi --allow-env --allow-write examples/hello-swimming/src/desktop.tsx",
+    "example:desktop": "deno run -A packages/swimming-deno/cli.ts desktop --output=build/hello-swimming examples/hello-swimming/src/desktop.tsx",
+    "test:deno": "deno test --allow-ffi --allow-env --allow-read --allow-write packages/swimming-deno/test/"
+  }
+}
