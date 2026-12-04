@@ -30,6 +30,17 @@ Deno support lives in this repository: `apps/swimming-native` and `packages/swim
 This repository adds the `swimming` command line runtime (`apps/swimming`, vcpkg port `ports/swimming`) and the
 TypeScript frontend (`packages/`, `examples/`).
 
+## Documentation
+
+The Docusaurus site is in `docs/`, including a Deno tutorial. It has its own dependencies:
+
+```sh
+npm install --prefix docs
+npm run docs:dev                  # or docs:build
+```
+
+Pushing to `main` deploys it with GitHub Pages (`.github/workflows/deploy-docs.yml`).
+
 ## Build
 
 Requirements: CMake 3.25+, vcpkg (`VCPKG_ROOT` set), a C++17 compiler and, on Windows, MSVC with the ATL component.
@@ -125,7 +136,7 @@ deno run -A packages/swimming-deno/cli.ts desktop --allow-all --include=App.tsx 
   default export mounts itself with `createRoot()`. `.js` files and web addresses run as `vite-plugin-swimming`
   bundles.
 - IPC: `ipcMain.on`/`handle`, `ipcRenderer.on`/`send`/`invoke` and `webContents.send`. Values are serialized like
-  structured clones. Send to a window after `loadFile` resolves.
+  structured clones. `loadFile` can resolve before React effects have run, so fetch initial data with `invoke`.
 - Also: `window-all-closed` (the app quits if nothing listens), `app.quit`, `BrowserWindow.getAllWindows`,
   `close`, `destroy`, `capturePage`, `webContents.sendInputEvent`, and `getCurrentWindow()` in renderers.
   `show: false` renders headlessly.
@@ -188,4 +199,4 @@ today; elsewhere the runtime renders headlessly.
 - Translucent colors are composited against white in Shore windows.
 - Frontend fixes: `swimming-web-compat` loads a `URL` polyfill (React Router needs it) and `swimming-react` events
   carry `button` and modifier fields (React Router's `<Link>` needs them).
-- Not ported: the Docusaurus site and the GitHub workflows.
+- Not ported: the Windows release workflow.

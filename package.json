@@ -11,7 +11,9 @@
   "scripts": {
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "node --import tsx --test packages/*/test/*.test.ts*",
-    "build:example": "npm run build -w hello-swimming"
+    "build:example": "npm run build -w hello-swimming",
+    "docs:dev": "npm run start --prefix docs",
+    "docs:build": "npm run build --prefix docs"
   },
   "license": "MIT",
   "devDependencies": {

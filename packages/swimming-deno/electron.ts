@@ -127,7 +127,7 @@ class WebContents extends EventEmitter {
     super();
   }
 
-  /** Delivered to `ipcRenderer.on(channel)`. Send after `loadFile` has resolved, or nothing listens yet. */
+  /** Delivered to `ipcRenderer.on(channel)`. Dropped if nothing listens yet, e.g. before React effects run. */
   send(channel: string, ...args: unknown[]): void {
     this.post({ type: "send", channel, args });
   }

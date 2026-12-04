@@ -4,3 +4,4 @@ node_modules/
 dist/
 *.png
 packages/swimming-deno/native/
+docs/.docusaurus/
