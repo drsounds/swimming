@@ -4,9 +4,14 @@
   "type": "module",
   "exports": {
     ".": "./mod.ts",
+    "./electron": "./electron.ts",
+    "./renderer": "./renderer.ts",
     "./cli": "./cli.ts"
   },
   "dependencies": {
     "swimming-react": "*"
+  },
+  "peerDependencies": {
+    "react": "^18.3.1"
   }
 }
