@@ -5,5 +5,5 @@
     "types": ["node"], "noEmit": true, "lib": ["ES2020", "DOM"]
   },
   "include": ["packages", "examples"],
-  "exclude": ["**/node_modules", "**/dist", "packages/swimming-deno", "examples/hello-swimming/src/desktop.tsx"]
+  "exclude": ["**/node_modules", "**/dist", "packages/swimming-deno", "examples/hello-swimming/src/desktop.tsx", "examples/electron-swimming"]
 }

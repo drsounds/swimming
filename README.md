@@ -88,6 +88,53 @@ deno task test:deno
 
 `SWIMMING_OUT=frame.png` renders one frame headlessly (needs `--allow-env --allow-write`).
 
+### Like Electron
+
+`swimming-deno/electron` gives a main process `app`, `BrowserWindow` and `ipcMain`. Each window is a renderer
+process of its own that imports your `.tsx` with Deno (no Vite, no bundling step) and renders it natively.
+
+```ts
+// main.ts
+import { app, BrowserWindow, ipcMain } from "swimming-deno/electron";
+
+ipcMain.handle("greet", (_event, name: string) => `Hello ${name}`);
+await app.whenReady();
+const window = new BrowserWindow({ title: "Hello", width: 480, height: 420 });
+await window.loadFile("App.tsx"); // relative to main.ts
+```
+
+```tsx
+// App.tsx: the default export is mounted into the window
+import React, { useEffect, useState } from "react";
+import { ipcRenderer } from "swimming-deno/renderer";
+
+export default function App() {
+  const [text, setText] = useState("");
+  useEffect(() => void ipcRenderer.invoke<string>("greet", "Deno").then(setText), []);
+  return <p>{text}</p>;
+}
+```
+
+```sh
+deno task example:electron                       # runs examples/electron-swimming, like "electron ."
+deno task swimming App.tsx [--out frame.png]     # one window for a component, no main script
+deno run -A packages/swimming-deno/cli.ts desktop --allow-all --include=App.tsx main.ts   # executable
+```
+
+- `loadFile` and `loadURL` import `.tsx`, `.ts`, `.jsx` and `.mjs` modules. A module without a component as its
+  default export mounts itself with `createRoot()`. `.js` files and web addresses run as `vite-plugin-swimming`
+  bundles.
+- IPC: `ipcMain.on`/`handle`, `ipcRenderer.on`/`send`/`invoke` and `webContents.send`. Values are serialized like
+  structured clones. Send to a window after `loadFile` resolves.
+- Also: `window-all-closed` (the app quits if nothing listens), `app.quit`, `BrowserWindow.getAllWindows`,
+  `close`, `destroy`, `capturePage`, `webContents.sendInputEvent`, and `getCurrentWindow()` in renderers.
+  `show: false` renders headlessly.
+- This is a subset, not a drop-in replacement: no `preload`/`contextBridge`, `sendSync`, menus, dialogs, tray or
+  DOM. A window loads once; there is no reload or navigation.
+- Renderers run with all permissions; they are separate processes, not a sandbox.
+- When compiling, name every module given to `loadFile` with `--include`, and do not import
+  `swimming-deno/electron` from renderer modules.
+
 ### Like `deno desktop`
 
 `deno run -A packages/swimming-deno/cli.ts desktop [--output=path] [--icon=app.ico] [deno compile flags] main.tsx`
@@ -100,6 +147,8 @@ Limitations:
 - Windows only for windows, like the C++ runtime. Elsewhere only headless rendering is possible, and the library
   build is untested there.
 - A process can open one native window in its life: `shore-backend-wtl` cannot restart its message loop.
+  `BrowserWindow` is not affected, as each has its own process.
+- On Windows the requested size is that of the whole window, so the content area is smaller.
 - No cross-compiling: the embedded library is the one built for this system.
 - The `swimming-web-compat` polyfills are meant for QuickJS. Apps run directly by Deno do not load them, so use
   `MemoryRouter` rather than `BrowserRouter`.
