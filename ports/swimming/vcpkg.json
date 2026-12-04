@@ -1,0 +1,24 @@
+{
+  "name": "swimming",
+  "version": "0.1.0",
+  "description": "Native GUI runtime for React/TSX apps, without a browser engine",
+  "homepage": "https://github.com/drsounds/swimming",
+  "license": "MIT",
+  "dependencies": [
+    {
+      "name": "vcpkg-cmake",
+      "host": true
+    },
+    "swimming-bridge",
+    "swimming-core",
+    "swimming-js",
+    "swimming-js-quickjs",
+    "swimming-platform",
+    "swimming-platform-shore",
+    {
+      "name": "swimming-platform-win32",
+      "platform": "windows"
+    },
+    "swimming-render"
+  ]
+}

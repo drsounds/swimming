@@ -1,0 +1,24 @@
+[submodule "swimming-core"]
+	path = swimming-core
+	url = git@github.com:drsounds/swimming-core.git
+[submodule "swimming-render"]
+	path = swimming-render
+	url = git@github.com:drsounds/swimming-render.git
+[submodule "swimming-js"]
+	path = swimming-js
+	url = git@github.com:drsounds/swimming-js.git
+[submodule "swimming-js-quickjs"]
+	path = swimming-js-quickjs
+	url = git@github.com:drsounds/swimming-js-quickjs.git
+[submodule "swimming-platform"]
+	path = swimming-platform
+	url = git@github.com:drsounds/swimming-platform.git
+[submodule "swimming-bridge"]
+	path = swimming-bridge
+	url = git@github.com:drsounds/swimming-bridge.git
+[submodule "swimming-platform-shore"]
+	path = swimming-platform-shore
+	url = git@github.com:drsounds/swimming-platform-shore.git
+[submodule "swimming-platform-win32"]
+	path = swimming-platform-win32
+	url = git@github.com:drsounds/swimming-platform-win32.git

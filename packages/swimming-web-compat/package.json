@@ -1,0 +1,9 @@
+{
+  "name": "swimming-web-compat",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "src/index.ts",
+  "dependencies": {
+    "core-js": "^3.46.0"
+  }
+}

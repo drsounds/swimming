@@ -1,0 +1,23 @@
+{
+  "name": "swimming-workspace",
+  "version": "0.1.0",
+  "builtin-baseline": "e847a87ca2cf996c461f2c9d58f7ed0c53872649",
+  "dependencies": [
+    "nlohmann-json",
+    "yoga",
+    "quickjs-ng",
+    "lexbor",
+    {
+      "name": "curl",
+      "default-features": false,
+      "features": [
+        "ssl"
+      ]
+    },
+    "shore",
+    {
+      "name": "shore-backend-wtl",
+      "platform": "windows"
+    }
+  ]
+}

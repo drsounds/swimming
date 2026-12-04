@@ -1,0 +1,15 @@
+{
+  "overlay-ports": [
+    "ports",
+    "swimming-core/ports",
+    "swimming-render/ports",
+    "swimming-js/ports",
+    "swimming-js-quickjs/ports",
+    "swimming-platform/ports",
+    "swimming-bridge/ports",
+    "swimming-platform-shore/ports",
+    "swimming-platform-win32/ports",
+    "../shore/ports",
+    "../shore-backend-wtl/ports"
+  ]
+}
